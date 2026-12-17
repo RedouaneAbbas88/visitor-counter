@@ -59,7 +59,7 @@ def load_workbook():
     file_response.raise_for_status()
 
     xls = pd.ExcelFile(io.BytesIO(file_response.content))
-    required = cfg.get("sales_sheet", "BDD")
+    required = cfg.get("sales_sheet", "Feuil1")
     users_name = cfg.get("users_sheet", "UTILISATEUR")
     sales_sheet = required if required in xls.sheet_names else xls.sheet_names[0]
     sales = pd.read_excel(xls, sheet_name=sales_sheet)
@@ -160,7 +160,7 @@ def main():
             if c["supervisor"]:
                 df = df[df[c["supervisor"]].astype(str).str.casefold() == user["supervisor"].casefold()]
             else:
-                st.error("La colonne Superviseur manque dans BDD.")
+                st.error("La colonne Superviseur manque dans Feuil1.")
                 st.stop()
         else:
             if not user["delegate"]:
@@ -169,7 +169,7 @@ def main():
             if c["delegate"]:
                 df = df[df[c["delegate"]].astype(str).str.casefold() == user["delegate"].casefold()]
             else:
-                st.error("La colonne Délégué manque dans BDD.")
+                st.error("La colonne Délégué manque dans Feuil1.")
                 st.stop()
 
     st.sidebar.title("📊 Sales Intelligence")
